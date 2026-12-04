@@ -16,6 +16,7 @@ DEFAULTS = {
     "enabled": False, "dry_run": True, "cron": "0 4 * * *",
     "libraries": "", "server": "",
     "allow_overview": True, "max_writes": 5, "run_once": False,
+    "allow_split_cour_first": False, "allow_multi_season_whole": False,
 }
 RUN_LOCK = Lock()
 STAT_NAMES = {
@@ -69,7 +70,7 @@ class BangumiRating(_PluginBase):
     plugin_name = "Bangumi 社区评分"
     plugin_desc = "为 Emby 动漫及动画电影库按严格证据核对并同步 Bangumi 社区评分，默认只读干跑。"
     plugin_icon = "https://raw.githubusercontent.com/w-kun/MoviePilot-Plugins/main/icons/bangumi.svg"
-    plugin_version = "1.0.0"
+    plugin_version = "1.1.0"
     plugin_author = "w-kun"
     author_url = "https://github.com/w-kun"
     plugin_config_prefix = "bangumirating_"
@@ -126,6 +127,8 @@ class BangumiRating(_PluginBase):
             ("VTextField", "libraries", "Emby 动画媒体库白名单（逗号分隔）", "例如：动漫,动画电影（留空将安全停止）"),
             ("VTextField", "server", "MoviePilot Emby 配置名称", "留空自动识别唯一 Emby，多实例请明确填写"),
             ("VSwitch", "allow_overview", "允许简介首尾空白规范化", None),
+            ("VSwitch", "allow_split_cour_first", "拆季/合季番剧采用第 1 期正片评分", None),
+            ("VSwitch", "allow_multi_season_whole", "跨多季整部单条采用整部评分", None),
             ("VTextField", "max_writes", "单次最大写入条数（1–50）", "5"),
             ("VSwitch", "run_once", "保存后立即运行一次", None),
         ]
@@ -134,6 +137,10 @@ class BangumiRating(_PluginBase):
             props = {"model": model, "label": label}
             if placeholder is not None:
                 props["placeholder"] = placeholder
+            if model == "allow_split_cour_first":
+                props.update(hint="默认关闭。公开映射、集数及首播证据一致时采用第 1 期 TV 正片评分。", persistent_hint=True)
+            if model == "allow_multi_season_whole":
+                props.update(hint="默认关闭。唯一 TV 正片完整映射到多个在库季时采用整部评分。", persistent_hint=True)
             cols.append({"component": "VCol", "props": {"cols": 12, "md": 6},
                          "content": [{"component": component, "props": props}]})
         return [{"component": "VForm", "content": [{"component": "VRow", "content": cols}]}], DEFAULTS.copy()
@@ -180,7 +187,9 @@ class BangumiRating(_PluginBase):
             fallback = any(entry["fallback"] for entry in sources.metadata.values())
             result = run(api, directory, names, baseline, catalog, dry_run=dry or fallback,
                          limit=limit, allow_overview=self._config["allow_overview"] is True,
-                         score_lookup=sources.score)
+                         score_lookup=sources.score,
+                         allow_split_cour_first=self._config["allow_split_cour_first"] is True,
+                         allow_multi_season_whole=self._config["allow_multi_season_whole"] is True)
             result["sources"] = sources.metadata
             if fallback and not dry and not result.get("stop"):
                 result["stop"] = "公共数据刷新失败，本轮只读使用旧缓存"

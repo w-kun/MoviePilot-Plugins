@@ -8,7 +8,9 @@
 
 | 插件名称 | 插件 ID | 版本 | 适用版本 | 简介 | 文档 |
 | --- | --- | --- | --- | --- | --- |
-| Bangumi 社区评分 | `BangumiRating` | `1.0.0` | `>=3.2.15` | 为 Emby 动漫及动画电影库按严格证据核对并同步 Bangumi 社区评分，默认只读干跑。 | [使用说明](./plugins.v3/bangumirating/README.md) |
+| Bangumi 社区评分 | `BangumiRating` | `1.1.0` | `>=3.2.15` | 为 Emby 动漫及动画电影库按严格证据核对并同步 Bangumi 社区评分，默认只读干跑。 | [使用说明](./plugins.v3/bangumirating/README.md) |
+
+v1.1.0 可选择为合入 Emby 第 1 季的分割放送采用首期评分，或为 Bangumi 单条覆盖多个 Emby 季的作品采用整部评分。两项默认关闭，建议分别开启并先干跑检查拟更新清单。
 
 ## 安装方法
 

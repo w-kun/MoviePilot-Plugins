@@ -76,6 +76,59 @@ class FakeEmby:
 
 
 class MatchTest(TestCase):
+    def test_split_cour_requires_opt_in_and_complete_episode_evidence(self):
+        first = {"id": 10, "name": "Exact anime", "platform": 1, "date": "2025-04-05",
+                 "score": 8.2, "votes": 100, "relations": [[3, 11]]}
+        second = {"id": 11, "name": "Exact anime Part 2", "platform": 1, "date": "2025-07-05"}
+        target = {"type": "tv", "id": 12, "season": 1}
+        mapping = {"subjects": [
+            {"bangumiId": 10, "targets": [{**target, "episode": 1, "episodeEnd": 12}]},
+            {"bangumiId": 11, "targets": [{**target, "episode": 13, "episodeEnd": 24}]},
+        ]}
+        engine = Catalog([first, second], mapping)
+        options = {"episodes": list(range(1, 25)), "allow_split_cour_first": True}
+        self.assertIsNone(engine.match(item(), [FIRST], episodes=options["episodes"])[0])
+        self.assertEqual(engine.match(item(), [FIRST], **options), ((10, 8.2), ""))
+        self.assertIsNone(engine.match(item(), [FIRST], allow_split_cour_first=True, episodes=[1, 2])[0])
+        for alternate in ({**second, "platform": 3}, {**second, "name": "Exact anime 総集編"},
+                          {**second, "name": "Exact anime Remake"}, {**second, "date": None}):
+            with self.subTest(alternate=alternate):
+                self.assertIsNone(Catalog([first, alternate], mapping).match(item(), [FIRST], **options)[0])
+        remake = {**first, "id": 15, "date": "2003-04-05"}
+        self.assertIsNone(Catalog([first, second, remake], mapping).match(item(), [FIRST], **options)[0])
+
+        class SplitEmby(FakeEmby):
+            def structure(self, item_id, *, full=False):
+                if not full:
+                    return [FIRST]
+                return [FIRST, *({"Type": "Episode", "ParentIndexNumber": 1, "SeasonId": FIRST["Id"],
+                                  "IndexNumber": number} for number in range(1, 25))]
+
+        with TemporaryDirectory() as temp:
+            api = SplitEmby([item()])
+            self.assertEqual(run(api, temp, [SERIES], None, engine)["stats"]["manual"], 1)
+            result = run(api, temp, [SERIES], None, engine, allow_split_cour_first=True)
+            self.assertEqual(result["stats"]["proposed"], 1)
+            self.assertEqual(api.calls["POST"], 0)
+
+    def test_whole_series_requires_opt_in_and_unique_mapping_for_all_seasons(self):
+        target = {"type": "tv", "id": 12, "season": 2}
+        second = {**SECOND, "ProviderIds": {"Bangumi": "10"}}
+        engine = catalog(extra=(target,))
+        options = {"allow_multi_season_whole": True}
+        self.assertIsNone(engine.match(item(), [FIRST, second])[0])
+        self.assertEqual(engine.match(item(), [FIRST, second], **options), ((10, 8.2), ""))
+        self.assertIsNone(engine.match(item(), [FIRST], **options)[0])
+        self.assertIsNone(engine.match(item(), [FIRST, SECOND], **options)[0])
+        remake = {"id": 20, "name": "Exact anime", "platform": 1, "date": "1995-04-05"}
+        conflict = [{"bangumiId": 10, "targets": [{**target, "season": 1}, target]},
+                    {"bangumiId": 20, "targets": [{**target, "season": 1}, target]}]
+        subjects = [engine.subjects[10], remake]
+        self.assertIsNone(Catalog(subjects, {"subjects": conflict}).match(item(), [FIRST, second], **options)[0])
+        self.assertEqual(catalog(extra=(target,), subjects=[remake]).match(item(), [FIRST, second], **options),
+                         ((10, 8.2), ""))
+        self.assertIsNone(engine.match({**item(), "ProductionYear": 1995}, [FIRST, second], **options)[0])
+
     def test_single_and_multiple_seasons_use_first(self):
         engine = catalog()
         for seasons in ([FIRST], [FIRST, SECOND]):
@@ -371,6 +424,14 @@ class ContractTest(TestCase):
         self.assertEqual(manifest["icon"], BangumiRating.plugin_icon)
         self.assertEqual(manifest["version"], BangumiRating.plugin_version)
         self.assertEqual(next(iter(manifest["history"])), f"v{manifest['version']}")
+        self.assertEqual(manifest["version"], "1.1.0")
+        form, defaults = BangumiRating().get_form()
+        controls = {c["content"][0]["props"]["model"]: c["content"][0]
+                    for c in form[0]["content"][0]["content"]}
+        for name in ("allow_split_cour_first", "allow_multi_season_whole"):
+            self.assertIs(defaults[name], False)
+            self.assertEqual(controls[name]["component"], "VSwitch")
+            self.assertIn("默认关闭", controls[name]["props"]["hint"])
         self.assertEqual(DEFAULTS["libraries"], "")
         self.assertEqual(DEFAULTS["server"], "")
         self.assertTrue(DEFAULTS["dry_run"])

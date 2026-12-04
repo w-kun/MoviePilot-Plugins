@@ -18,6 +18,7 @@ PRIVATE = re.compile(r"(?:[?&](?:api[_-]?key|token|access[_-]?token|password|sec
 PRIVATE_KEY = re.compile(r"^(?:api[_-]?key|token|access[_-]?token|password|authorization|x-emby-token|sessionid|cookie|secret)$", re.I)
 CUT = re.compile(r"総集編|總集篇|总集篇|再編集|特別編|合集|director.?s cut|recap|compilation|split.cour|第[２2二]クール|後編|前編|part\s*[2-9]|season\s*[2-9]|第[２-９2-9二三四五六七八九]期", re.I)
 SECTION = re.compile(r"\b(?:part|cour)\s*(?:1|i|one)\b|前半|分割", re.I)
+NON_MAIN = re.compile(r"総集編|總集篇|总集篇|再編集|特別編|合集|劇場版|剧场版|映画|\b(?:movie|film|recap|compilation|remake|remaster)\b|重制|重製|リメイク", re.I)
 
 
 class Stop(RuntimeError):
@@ -186,6 +187,8 @@ class Catalog:
         self.subjects = {r["id"]: r for r in subjects}
         self.forward = defaultdict(set)
         self.reverse = defaultdict(set)
+        self.ranges = defaultdict(set)
+        self.partial = defaultdict(set)
         self.names = defaultdict(set)
         for row in self.subjects.values():
             names = {normalize(v) for v in (row.get("name"), row.get("name_cn"), *row.get("aliases", []))}
@@ -199,39 +202,124 @@ class Catalog:
                     self.reverse[sid].add(key)
                     if target.get("episode") is None:
                         self.forward[key].add(sid)
+                    else:
+                        start = target["episode"]
+                        end = target.get("episodeEnd", start)
+                        self.ranges[key].add((sid, start, end))
+                        self.partial[sid].add((key, start, end))
 
-    def match(self, row, seasons, score_lookup=None):
+    def split_first(self, key, episodes, local, original, title_ids):
+        ranges = self.ranges[key]
+        if self.forward[key] or len(ranges) < 2 or not local or not original:
+            return None
+        if any(type(start) is not int or type(end) is not int or not 0 < start <= end
+               for _, start, end in ranges):
+            return None
+        ordered = sorted(ranges, key=lambda entry: entry[1])
+        ids = {sid for sid, _, _ in ordered}
+        if len(ids) != len(ordered):
+            return None
+        first_id = ordered[0][0]
+        if first_id not in self.names[original] or title_ids - ids:
+            return None
+        next_episode = 1
+        previous_id = None
+        previous_date = None
+        for sid, start, end in ordered:
+            sub = self.subjects.get(sid, {})
+            released = day(sub.get("date"))
+            if (self.reverse[sid] != {key} or self.partial[sid] != {(key, start, end)}
+                    or sub.get("platform") != 1 or not released or not sub.get("name")
+                    or NON_MAIN.search(sub["name"]) or NON_MAIN.search(sub.get("name_cn") or "")
+                    or start != next_episode):
+                return None
+            if previous_id is None:
+                if released.year != local.year or abs((released - local).days) > 21:
+                    return None
+            else:
+                previous = self.subjects[previous_id]
+                if (not 0 < (released - previous_date).days < 185
+                        or ([3, sid] not in previous.get("relations", [])
+                            and [2, previous_id] not in sub.get("relations", []))):
+                    return None
+            previous_id, previous_date = sid, released
+            next_episode = end + 1
+        if len(episodes) != next_episode - 1 or any(
+            number != expected for expected, number in enumerate(sorted(episodes), 1)
+        ):
+            return None
+        return first_id
+
+    def whole_series(self, key, sid, seasons):
+        numbers = [s.get("IndexNumber") for s in seasons if s.get("Type") == "Season"]
+        if any(type(number) is not int or number < 0 for number in numbers):
+            return False
+        regular = sorted(number for number in numbers if number > 0)
+        if len(regular) < 2 or regular != list(range(1, len(regular) + 1)):
+            return False
+        expected = {(key[0], key[1], number) for number in regular}
+        return (self.reverse[sid] == expected and not self.partial[sid]
+                and all(self.forward[k] == {sid} and not self.ranges[k] for k in expected))
+
+    def match(self, row, seasons, score_lookup=None, *, allow_split_cour_first=False,
+              allow_multi_season_whole=False, episodes=()):
         movie = row["Type"] == "Movie"
         first = None if movie else first_season(seasons)
         if not movie and first is None:
             return None, "未发现唯一第 1 季"
         key = ("movie" if movie else "tv", provider(row, "tmdb"), None if movie else 1)
         ids = self.forward.get(key, set())
-        if not key[1] or len(ids) != 1:
+        row_titles = [row.get("Name") or "", row.get("OriginalTitle") or ""]
+        original = normalize(row_titles[1])
+        title_ids = set().union(*(self.names[n] for value in row_titles if (n := normalize(value))))
+        local = day((first or row).get("PremiereDate") or row.get("PremiereDate"))
+        split = whole = False
+        if key[1] and not movie and allow_split_cour_first and not ids and self.ranges.get(key):
+            sid = self.split_first(key, episodes, local, original, {
+                candidate for candidate in title_ids if self.subjects[candidate].get("platform") == 1
+            })
+            split = sid is not None
+        if not split and (not key[1] or len(ids) != 1):
             return None, "缺少唯一 OpenAni TMDB / 季标识"
-        sid = next(iter(ids))
+        if allow_split_cour_first and not movie and ids and self.ranges.get(key):
+            return None, "第 1 季同时存在整季与分段映射，需复核"
+        if not split:
+            sid = next(iter(ids))
+            whole = (not movie and allow_multi_season_whole and self.reverse[sid] != {key}
+                     and self.whole_series(key, sid, seasons))
         sub = self.subjects.get(sid)
-        if not sub or self.reverse[sid] != {key}:
+        if not sub or (self.reverse[sid] != {key} and not whole):
             return None, "条目不存在或映射到其他季/作品"
         embedded = [provider(row, "bangumi")] + ([provider(first, "bangumi")] if first else [])
         if any(v and subject_id(v) != sid for v in embedded) or any(
-            s is not first and subject_id(provider(s, "bangumi")) == sid for s in seasons
+            s is not first and (v := provider(s, "bangumi"))
+            and (subject_id(v) != sid if whole and s.get("IndexNumber", 0) > 0
+                 else subject_id(v) == sid) for s in seasons
         ):
             return None, "Emby 已有 Bangumi 标识冲突"
-        titles = [row.get("Name") or "", row.get("OriginalTitle") or "", sub.get("name") or ""]
+        titles = [*row_titles, sub.get("name") or ""]
         filename = re.split(r"[/\\]", row.get("Path") or "")[-1]
         if any(CUT.search(n) or SECTION.search(n) for n in [*titles, filename]):
             return None, "标题含季别、分割放送或其他剪辑标记"
         released = day(sub.get("date"))
-        local = day((first or row).get("PremiereDate") or row.get("PremiereDate"))
         platforms = {3} if movie else {1, 5}
-        title_ids = set().union(*(self.names[n] for value in titles[:2] if (n := normalize(value))))
+        if split or whole:
+            series_date = day(row.get("PremiereDate"))
+            if (not original or sid not in self.names[original] or sub.get("platform") != 1
+                    or not released or row.get("ProductionYear") not in {None, released.year}
+                    or (series_date and abs((series_date - released).days) > 21)
+                    or any(NON_MAIN.search(n) for n in [*titles, filename, sub.get("name_cn") or ""])
+                    or any(self.subjects[s].get("platform") in platforms
+                           and not day(self.subjects[s].get("date")) for s in title_ids - {sid})):
+                return None, "首播、原名或 TV 正片身份存在歧义"
         if sid not in title_ids or sub.get("platform") not in platforms or not released or not local:
             return None, "原名/别名、日期或作品类型未对齐"
         if released.year != local.year or (movie and row.get("ProductionYear") not in {None, released.year}):
             return None, "年份不一致"
         peers = {s for s in title_ids if self.subjects[s].get("platform") in platforms
                  and (d := day(self.subjects[s].get("date"))) and d.year == released.year}
+        if split:
+            peers -= {other for other, _, _ in self.ranges[key] if other != sid}
         if peers != {sid}:
             return None, "同年同名候选不唯一"
         if movie:
@@ -240,7 +328,7 @@ class Catalog:
                 return None, "电影时长缺证据或相差超过 5 分钟"
         elif abs((local - released).days) > 21:
             return None, "首播日期相差超过 21 天"
-        if not movie and any(relation in {2, 3} and (linked := self.subjects.get(other))
+        if not movie and not split and any(relation in {2, 3} and (linked := self.subjects.get(other))
                              and (other_date := day(linked.get("date")))
                              and abs((other_date - released).days) < 185
                              for relation, other in sub.get("relations", [])):
@@ -351,7 +439,8 @@ def checked_write(api, row, score, directory, allow_overview, seasons):
 
 
 def run(api, directory, names, baseline_data, catalog, *, dry_run=True, limit=5,
-        allow_overview=True, score_lookup=None):
+        allow_overview=True, score_lookup=None, allow_split_cour_first=False,
+        allow_multi_season_whole=False):
     directory = Path(directory)
     if not names:
         raise Stop("请先填写需要扫描的 Emby 动画媒体库名称（例如：动漫,动画电影），留空不会扫描任何库")
@@ -410,9 +499,25 @@ def run(api, directory, names, baseline_data, catalog, *, dry_run=True, limit=5,
                                        or not all(runtimes) or max(runtimes) - min(runtimes) > 60 * 10_000_000):
                     kind, reason = "manual", "同标识多版本的路径或时长不一致"
                 else:
+                    episodes = ()
                     if row["Type"] == "Series":
-                        seasons = api.structure(row["Id"])
-                    match, reason = catalog.match(row, seasons, score_lookup)
+                        key = ("tv", tmdb_id, 1)
+                        if allow_split_cour_first and catalog.ranges.get(key) and not catalog.forward.get(key):
+                            structure = api.structure(row["Id"], full=True)
+                            seasons = [s for s in structure if s["Type"] == "Season"]
+                            first = first_season(seasons)
+                            if first:
+                                rows_in_first = [e for e in structure if e["Type"] == "Episode"
+                                                 and e.get("ParentIndexNumber") == 1]
+                                if all(e.get("SeasonId") == first["Id"] and type(e.get("IndexNumber")) is int
+                                       and e.get("IndexNumberEnd") in {None, e["IndexNumber"]}
+                                       for e in rows_in_first):
+                                    episodes = [e["IndexNumber"] for e in rows_in_first]
+                        else:
+                            seasons = api.structure(row["Id"])
+                    match, reason = catalog.match(row, seasons, score_lookup, episodes=episodes,
+                                                  allow_split_cour_first=allow_split_cour_first,
+                                                  allow_multi_season_whole=allow_multi_season_whole)
                     kind = ("same" if same_score(row.get("CommunityRating"), match[1]) else "proposed") if match else "manual"
             stats[kind] += 1
             if kind in {"manual", "excluded"}:

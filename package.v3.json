@@ -3,13 +3,14 @@
     "name": "Bangumi 社区评分",
     "description": "为 Emby 动漫及动画电影库按严格证据核对并同步 Bangumi 社区评分，默认只读干跑。",
     "labels": "Emby,动漫,评分",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "icon": "https://raw.githubusercontent.com/w-kun/MoviePilot-Plugins/main/icons/bangumi.svg",
     "author": "w-kun",
     "level": 1,
     "system_version": ">=3.2.15",
     "plugin_readme": "https://github.com/w-kun/MoviePilot-Plugins/blob/main/plugins.v3/bangumirating/README.md",
     "history": {
+      "v1.1.0": "新增分割放送取首期正片评分与跨季整部取整部评分两项可选规则，默认关闭。",
       "v1.0.0": "支持 Emby 动漫与动画电影库的只读干跑预览、可选基线兼容、严格多维证据匹配、逐条完整 DTO 写入回验与熔断保护。"
     }
   }
