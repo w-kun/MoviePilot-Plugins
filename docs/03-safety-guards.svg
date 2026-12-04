@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="408" viewBox="0 0 960 408" role="img" aria-labelledby="title desc">
+  <title id="title">写入评分有四道护栏</title>
+  <desc id="desc">默认干跑。正式写入时先保存完整 DTO 快照，通过 Emby API 只替换 CommunityRating，随后逐条回读评分、受保护字段、人物关联和季集结构。写入或回验异常立即熔断。</desc>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#9988bd"/></marker></defs>
+    <rect x="0" y="0" width="960" height="408" rx="28" fill="#f2edf9"/>
+  <g font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif">
+    <text x="40" y="67" font-size="41" font-weight="700" fill="#20203c">写入评分有四道护栏</text>
+    <rect x="40" y="106" width="208" height="169" rx="19" fill="#ffffff"/>
+    <rect x="56" y="124" width="42" height="39" rx="11" fill="#e5daf8"/>
+    <text x="77" y="151" font-size="23" font-weight="700" fill="#5734a3" text-anchor="middle">1</text>
+    <text x="57" y="208" font-size="27" font-weight="700" fill="#20203c">干跑预览</text>
+    <text x="57" y="245" font-size="20" font-weight="500" fill="#504b65">默认只读</text>
+    <path d="M251 189 H262" fill="none" stroke="#9988bd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <rect x="264" y="106" width="208" height="169" rx="19" fill="#ffffff"/>
+    <rect x="280" y="124" width="42" height="39" rx="11" fill="#e5daf8"/>
+    <text x="301" y="151" font-size="23" font-weight="700" fill="#5734a3" text-anchor="middle">2</text>
+    <text x="281" y="208" font-size="27" font-weight="700" fill="#20203c">写前快照</text>
+    <text x="281" y="245" font-size="20" font-weight="500" fill="#504b65">完整 DTO 落盘</text>
+    <path d="M475 189 H486" fill="none" stroke="#9988bd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <rect x="488" y="106" width="208" height="169" rx="19" fill="#ffffff"/>
+    <rect x="504" y="124" width="42" height="39" rx="11" fill="#e5daf8"/>
+    <text x="525" y="151" font-size="23" font-weight="700" fill="#5734a3" text-anchor="middle">3</text>
+    <text x="505" y="208" font-size="27" font-weight="700" fill="#20203c">提交评分</text>
+    <text x="505" y="245" font-size="20" font-weight="500" fill="#504b65">只更改评分字段</text>
+    <path d="M699 189 H710" fill="none" stroke="#9988bd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <rect x="712" y="106" width="208" height="169" rx="19" fill="#ffffff"/>
+    <rect x="728" y="124" width="42" height="39" rx="11" fill="#e5daf8"/>
+    <text x="749" y="151" font-size="23" font-weight="700" fill="#5734a3" text-anchor="middle">4</text>
+    <text x="729" y="208" font-size="27" font-weight="700" fill="#20203c">逐条回验</text>
+    <text x="729" y="245" font-size="20" font-weight="500" fill="#504b65">字段、人物和季集</text>
+    <path d="M368 282 V297 H816 V282 M592 282 V297" fill="none" stroke="#9988bd" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M592 297 V312" fill="none" stroke="#9988bd" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <rect x="40" y="320" width="880" height="51" rx="14" fill="#ffede7"/>
+    <text x="480" y="354" font-size="26" font-weight="700" fill="#963c32" text-anchor="middle">写入或回验异常 → 立即熔断，等待人工对账</text>
+  </g>
+</svg>

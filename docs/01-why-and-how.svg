@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="418" viewBox="0 0 960 418" role="img" aria-labelledby="title desc">
+  <title id="title">换评分，留住原来的动画库</title>
+  <desc id="desc">全量刮削有覆盖标题和分季的风险，依赖 NFO 时可能受挂载限制。Bangumi 社区评分通过 Emby API 提交，插件只改评分。</desc>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#9988bd"/></marker></defs>
+    <rect x="0" y="0" width="960" height="418" rx="28" fill="#f2edf9"/>
+  <g font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif">
+    <text x="40" y="67" font-size="41" font-weight="700" fill="#20203c">换评分，留住原来的动画库</text>
+    <rect x="40" y="104" width="302" height="274" rx="19" fill="#fff6f2"/>
+    <text x="62" y="152" font-size="28" font-weight="700" fill="#963c32">全量刮削</text>
+    <path d="M66 184 H313" fill="none" stroke="#ead0c6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="62" y="224" font-size="23" font-weight="500" fill="#20203c">可能覆盖标题和分季</text>
+    <text x="62" y="266" font-size="23" font-weight="500" fill="#20203c">依赖 NFO 时</text>
+    <text x="62" y="304" font-size="23" font-weight="500" fill="#20203c">可能卡在只读挂载</text>
+    <rect x="362" y="104" width="558" height="274" rx="19" fill="#e3f4ec"/>
+    <text x="388" y="152" font-size="29" font-weight="700" fill="#05634e">Bangumi 社区评分</text>
+    <text x="784" y="150" font-size="20" font-weight="700" fill="#05634e">Emby API</text>
+    <rect x="386" y="180" width="230" height="148" rx="19" fill="#ffffff"/>
+    <rect x="400" y="205" width="74" height="96" rx="10" fill="#c9b9fa"/>
+    <circle cx="450" cy="231" r="10" fill="#fff0b4"/>
+    <path d="M408 274 l16 -29 l16 22 l10 -12 l16 19 z" fill="#6541b4" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="414" y="283" width="46" height="5" rx="2" fill="#ffffff"/>
+    <text x="488" y="228" font-size="23" font-weight="700" fill="#20203c">作品标题</text>
+    <text x="488" y="259" font-size="20" font-weight="500" fill="#504b65">原有分季</text>
+    <text x="488" y="302" font-size="36" font-weight="700" fill="#504b65">7.2</text>
+    <rect x="666" y="180" width="230" height="148" rx="19" fill="#ffffff"/>
+    <rect x="680" y="205" width="74" height="96" rx="10" fill="#c9b9fa"/>
+    <circle cx="730" cy="231" r="10" fill="#fff0b4"/>
+    <path d="M688 274 l16 -29 l16 22 l10 -12 l16 19 z" fill="#6541b4" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="694" y="283" width="46" height="5" rx="2" fill="#ffffff"/>
+    <text x="768" y="228" font-size="23" font-weight="700" fill="#20203c">作品标题</text>
+    <text x="768" y="259" font-size="20" font-weight="500" fill="#504b65">原有分季</text>
+    <text x="768" y="302" font-size="36" font-weight="700" fill="#05634e">8.6</text>
+    <path d="M625 255 H655" fill="none" stroke="#9988bd" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <text x="641" y="361" font-size="22" font-weight="700" fill="#05634e" text-anchor="middle">海报、标题和分季沿用原样</text>
+  </g>
+</svg>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="510" viewBox="0 0 960 510" role="img" aria-labelledby="title desc">
+  <title id="title">它怎么找到对应的评分？</title>
+  <desc id="desc">OpenAni 映射和 Bangumi Archive 本地缓存共同匹配。默认走第 1 季的唯一映射，另有两项可选番剧规则，电影核对年份与片长。唯一通过且评分不同才拟更新，歧义转人工复核。</desc>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#9988bd"/></marker></defs>
+    <rect x="0" y="0" width="960" height="510" rx="28" fill="#f2edf9"/>
+  <g font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif">
+    <text x="40" y="67" font-size="41" font-weight="700" fill="#20203c">它怎么找到对应的评分？</text>
+    <rect x="40" y="103" width="420" height="86" rx="19" fill="#e5daf8"/>
+    <text x="250" y="138" font-size="26" font-weight="700" fill="#5734a3" text-anchor="middle">OpenAni</text>
+    <text x="250" y="168" font-size="20" font-weight="500" fill="#504b65" text-anchor="middle">作品与季的映射</text>
+    <rect x="500" y="103" width="420" height="86" rx="19" fill="#e5daf8"/>
+    <text x="710" y="138" font-size="26" font-weight="700" fill="#5734a3" text-anchor="middle">Bangumi Archive</text>
+    <text x="710" y="168" font-size="20" font-weight="500" fill="#504b65" text-anchor="middle">条目和评分的本地缓存</text>
+    <path d="M250 192 V207 H710 V192 M480 207 V220 M144 220 H816" fill="none" stroke="#9988bd" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M144 220 V232" fill="none" stroke="#9988bd" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <path d="M368 220 V232" fill="none" stroke="#9988bd" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <path d="M592 220 V232" fill="none" stroke="#9988bd" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <path d="M816 220 V232" fill="none" stroke="#9988bd" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <rect x="40" y="239" width="208" height="122" rx="19" fill="#ffffff"/>
+    <text x="144" y="276" font-size="25" font-weight="700" fill="#20203c" text-anchor="middle">番剧</text>
+    <text x="144" y="312" font-size="21" font-weight="500" fill="#504b65" text-anchor="middle">核对第 1 季</text>
+    <rect x="264" y="239" width="208" height="122" rx="19" fill="#ffffff"/>
+    <text x="368" y="276" font-size="25" font-weight="700" fill="#20203c" text-anchor="middle">分割放送</text>
+    <text x="368" y="312" font-size="21" font-weight="500" fill="#504b65" text-anchor="middle">取首期评分</text>
+    <text x="368" y="342" font-size="18" font-weight="700" fill="#5734a3" text-anchor="middle">默认关闭</text>
+    <rect x="488" y="239" width="208" height="122" rx="19" fill="#ffffff"/>
+    <text x="592" y="276" font-size="25" font-weight="700" fill="#20203c" text-anchor="middle">整部跨多季</text>
+    <text x="592" y="312" font-size="21" font-weight="500" fill="#504b65" text-anchor="middle">取整部评分</text>
+    <text x="592" y="342" font-size="18" font-weight="700" fill="#5734a3" text-anchor="middle">默认关闭</text>
+    <rect x="712" y="239" width="208" height="122" rx="19" fill="#ffffff"/>
+    <text x="816" y="276" font-size="25" font-weight="700" fill="#20203c" text-anchor="middle">动画电影</text>
+    <text x="816" y="312" font-size="21" font-weight="500" fill="#504b65" text-anchor="middle">核对年份和片长</text>
+    <path d="M144 366 V379 H816 V366 M368 366 V379 M592 366 V379 M480 379 V390 H250 V409 M480 390 H710 V409" fill="none" stroke="#9988bd" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M250 397 V411" fill="none" stroke="#9988bd" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <path d="M710 397 V411" fill="none" stroke="#9988bd" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <rect x="40" y="421" width="420" height="54" rx="14" fill="#dff2e9"/>
+    <text x="250" y="457" font-size="25" font-weight="700" fill="#05634e" text-anchor="middle">唯一通过且不同分 → 拟更新</text>
+    <rect x="500" y="421" width="420" height="54" rx="14" fill="#ffede7"/>
+    <text x="710" y="457" font-size="25" font-weight="700" fill="#963c32" text-anchor="middle">证据不足或冲突 → 人工复核</text>
+  </g>
+</svg>
