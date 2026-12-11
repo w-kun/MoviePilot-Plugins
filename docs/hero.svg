@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1200" height="340" viewBox="0 0 1200 340"
+     role="img" aria-labelledby="title desc">
+  <title id="title">Bangumi 社区评分 — MoviePilot V3 第三方插件仓库</title>
+  <desc id="desc">在 Emby 中按 bgm.tv 社区评分排序动画，同时完整保留原有 TMDB 标题、海报与分季结构；支持只读干跑、写前快照与异常熔断。</desc>
+
+  <defs>
+    <linearGradient id="mp-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F6F2FC"/>
+      <stop offset="100%" stop-color="#EEE7FA"/>
+    </linearGradient>
+    <linearGradient id="mp-poster" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#C9B9FA"/>
+      <stop offset="100%" stop-color="#8B6CE0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Canvas matching existing docs/*.svg lavender aesthetic -->
+  <rect width="1200" height="340" rx="24" fill="url(#mp-bg)"/>
+  <rect x="1" y="1" width="1198" height="338" rx="23" fill="none" stroke="#DFD5F2" stroke-width="2"/>
+
+  <!-- Left Title Block -->
+  <g id="title-block" transform="translate(54 44)">
+    <!-- Eyebrow pill -->
+    <rect x="0" y="0" width="336" height="34" rx="9" fill="#FFFFFF" stroke="#DFD5F2" stroke-width="1.5"/>
+    <circle cx="18" cy="17" r="5" fill="#6541B4"/>
+    <text x="34" y="23" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+          font-size="16.5" font-weight="700" fill="#6541B4" letter-spacing="0.03em">MOVIEPILOT V3 · PLUGIN REPO</text>
+
+    <!-- Title -->
+    <text x="0" y="106" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif"
+          font-size="52" font-weight="800" fill="#20203C">Bangumi 社区评分</text>
+
+    <!-- Plain-language value -->
+    <text x="0" y="152" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif"
+          font-size="22" font-weight="500" fill="#46415E">只换 Emby 动画评分，完好保留原有 TMDB 元数据</text>
+    <text x="0" y="186" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif"
+          font-size="19.5" font-weight="400" fill="#6B6582">走 Emby REST API · 兼容 STRM 与网盘库 · 默认只读干跑</text>
+
+    <!-- Capability pills -->
+    <g transform="translate(0 216)">
+      <rect x="0" y="0" width="144" height="36" rx="9" fill="#E3F4EC"/>
+      <text x="72" y="24" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif"
+            font-size="18" font-weight="700" fill="#05634E">仅改评分字段</text>
+
+      <rect x="158" y="0" width="160" height="36" rx="9" fill="#FFFFFF" stroke="#DFD5F2" stroke-width="1.5"/>
+      <text x="238" y="24" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif"
+            font-size="18" font-weight="600" fill="#20203C">多维证据核对</text>
+
+      <rect x="332" y="0" width="168" height="36" rx="9" fill="#FFFFFF" stroke="#DFD5F2" stroke-width="1.5"/>
+      <text x="416" y="24" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif"
+            font-size="18" font-weight="600" fill="#6541B4">快照回验熔断</text>
+    </g>
+  </g>
+
+  <!-- Right Native Proof: Emby Item Rating Swap Card -->
+  <g id="project-proof" transform="translate(650 34)">
+    <rect x="0" y="0" width="496" height="272" rx="18" fill="#FFFFFF" stroke="#DFD5F2" stroke-width="1.5"/>
+
+    <!-- Card Header -->
+    <rect x="16" y="16" width="464" height="44" rx="10" fill="#E3F4EC"/>
+    <text x="30" y="44" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif"
+          font-size="17.5" font-weight="700" fill="#05634E">Emby API · 仅更新评分字段</text>
+    <rect x="390" y="24" width="78" height="28" rx="7" fill="#FFFFFF"/>
+    <text x="429" y="43" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+          font-size="16" font-weight="700" fill="#05634E">v1.1.0</text>
+
+    <!-- Mini Anime Poster -->
+    <g transform="translate(22 78)">
+      <rect x="0" y="0" width="112" height="156" rx="12" fill="url(#mp-poster)"/>
+      <circle cx="76" cy="40" r="16" fill="#FFF0B4"/>
+      <path d="M12 122 L38 76 L62 110 L78 90 L100 122 Z" fill="#6541B4"/>
+      <rect x="16" y="134" width="76" height="7" rx="3.5" fill="#FFFFFF" opacity="0.9"/>
+      <rect x="14" y="14" width="60" height="22" rx="6" fill="#20203C" opacity="0.78"/>
+      <text x="44" y="30" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+            font-size="14" font-weight="700" fill="#FFFFFF">TMDB</text>
+    </g>
+
+    <!-- Preserved metadata + Rating Swap -->
+    <g transform="translate(154 84)">
+      <text x="0" y="22" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif"
+            font-size="22" font-weight="700" fill="#20203C">动画标题 · 海报 · 分季</text>
+      <text x="0" y="50" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif"
+            font-size="18" font-weight="500" fill="#504B65">全部保持原样，不破坏人物与季集</text>
+
+      <!-- Before -> After Rating Row -->
+      <g transform="translate(0 72)">
+        <rect x="0" y="0" width="118" height="72" rx="12" fill="#FFF6F2" stroke="#EAD0C6" stroke-width="1.5"/>
+        <text x="59" y="25" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif"
+              font-size="16" font-weight="600" fill="#963C32">原评分</text>
+        <text x="59" y="58" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+              font-size="30" font-weight="700" fill="#963C32">7.2</text>
+
+        <!-- Arrow -->
+        <path d="M132 36 H166" stroke="#6541B4" stroke-width="3" stroke-linecap="round"/>
+        <path d="M158 28 L168 36 L158 44" fill="none" stroke="#6541B4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <rect x="180" y="0" width="140" height="72" rx="12" fill="#E3F4EC" stroke="#A7E2C8" stroke-width="1.5"/>
+        <text x="250" y="25" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+              font-size="16" font-weight="700" fill="#05634E">bgm.tv 评分</text>
+        <text x="250" y="58" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+              font-size="30" font-weight="800" fill="#05634E">★ 8.6</text>
+      </g>
+    </g>
+  </g>
+</svg>
