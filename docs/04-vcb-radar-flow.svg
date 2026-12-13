@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1200" height="300" viewBox="0 0 1200 300"
+     role="img" aria-labelledby="title desc">
+  <title id="title">VCB 洗版只读雷达 v2.0.0 实时巡检原理</title>
+  <desc id="desc">定时拉取 VCB-Studio 公开 RSS，通过双语标题直连匹配 Emby 在库番剧，按季集检查路径是否含 VCB 关键字，未洗版则去重推送通知。</desc>
+
+  <defs>
+    <linearGradient id="vcb-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F6F2FC"/>
+      <stop offset="100%" stop-color="#EEE7FA"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="300" rx="22" fill="url(#vcb-bg)"/>
+  <rect x="1" y="1" width="1198" height="298" rx="21" fill="none" stroke="#DFD5F2" stroke-width="2"/>
+
+  <text x="42" y="46" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif"
+        font-size="24" font-weight="800" fill="#20203C">VcbRadar v2.0.0 实时活水巡检链路</text>
+  <rect x="930" y="20" width="228" height="34" rx="9" fill="#FFFFFF" stroke="#DFD5F2" stroke-width="1.5"/>
+  <text x="1044" y="43" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif"
+        font-size="17" font-weight="700" fill="#05634E">零静态快照 · 全程只读</text>
+
+  <g transform="translate(42 78)">
+    <rect x="0" y="0" width="248" height="184" rx="16" fill="#FFFFFF" stroke="#DFD5F2" stroke-width="1.5"/>
+    <rect x="16" y="16" width="90" height="30" rx="8" fill="#EFE9FC"/>
+    <text x="61" y="37" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+          font-size="16" font-weight="700" fill="#5835A8">STEP 1</text>
+    <text x="16" y="80" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif"
+          font-size="22" font-weight="700" fill="#20203C">拉取 VCB RSS</text>
+    <text x="16" y="114" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif"
+          font-size="18" fill="#504B65">定时访问 vcb-s.com/feed</text>
+    <text x="16" y="142" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif"
+          font-size="18" fill="#504B65">自动复用宿主代理与重试</text>
+    <text x="16" y="170" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif"
+          font-size="17" fill="#6B6582">过滤非发布目录帖</text>
+  </g>
+
+  <path d="M298 170 H326" stroke="#6541B4" stroke-width="3" stroke-linecap="round"/>
+  <path d="M318 162 L328 170 L318 178" fill="none" stroke="#6541B4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <g transform="translate(334 78)">
+    <rect x="0" y="0" width="248" height="184" rx="16" fill="#FFFFFF" stroke="#DFD5F2" stroke-width="1.5"/>
+    <rect x="16" y="16" width="90" height="30" rx="8" fill="#EFE9FC"/>
+    <text x="61" y="37" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+          font-size="16" font-weight="700" fill="#5835A8">STEP 2</text>
+    <text x="16" y="80" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif"
+          font-size="22" font-weight="700" fill="#20203C">实时匹配 Emby</text>
+    <text x="16" y="114" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif"
+          font-size="18" fill="#504B65">内网直连读取目标动画库</text>
+    <text x="16" y="142" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif"
+          font-size="18" fill="#504B65">双语标题 × Name / 原名</text>
+    <text x="16" y="170" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif"
+          font-size="17" fill="#6B6582">新入库番剧自动纳入监测</text>
+  </g>
+
+  <path d="M590 170 H618" stroke="#6541B4" stroke-width="3" stroke-linecap="round"/>
+  <path d="M610 162 L620 170 L610 178" fill="none" stroke="#6541B4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <g transform="translate(626 78)">
+    <rect x="0" y="0" width="248" height="184" rx="16" fill="#FFFFFF" stroke="#DFD5F2" stroke-width="1.5"/>
+    <rect x="16" y="16" width="90" height="30" rx="8" fill="#FFF6F2"/>
+    <text x="61" y="37" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+          font-size="16" font-weight="700" fill="#963C32">STEP 3</text>
+    <text x="16" y="80" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif"
+          font-size="22" font-weight="700" fill="#20203C">按季检查 VCB 路径</text>
+    <text x="16" y="114" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif"
+          font-size="18" fill="#504B65">核对文件路径是否含 vcb</text>
+    <text x="16" y="142" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif"
+          font-size="18" fill="#504B65">S2/Movie/OVA 精准隔离</text>
+    <text x="16" y="170" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif"
+          font-size="17" fill="#6B6582">已有 VCB 自动静默跳过</text>
+  </g>
+
+  <path d="M882 170 H910" stroke="#05634E" stroke-width="3" stroke-linecap="round"/>
+  <path d="M902 162 L912 170 L902 178" fill="none" stroke="#05634E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <g transform="translate(918 78)">
+    <rect x="0" y="0" width="240" height="184" rx="16" fill="#E3F4EC" stroke="#A7E2C8" stroke-width="1.5"/>
+    <rect x="16" y="16" width="90" height="30" rx="8" fill="#FFFFFF"/>
+    <text x="61" y="37" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+          font-size="16" font-weight="700" fill="#05634E">STEP 4</text>
+    <text x="16" y="80" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif"
+          font-size="22" font-weight="700" fill="#05634E">去重推送提醒</text>
+    <text x="16" y="114" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif"
+          font-size="18" fill="#1D4D3E">通过宿主插件消息通道</text>
+    <text x="16" y="142" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif"
+          font-size="18" fill="#1D4D3E">推送片名与发布链接</text>
+    <text x="16" y="170" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif"
+          font-size="17" fill="#05634E">notified.json 持久化防重</text>
+  </g>
+</svg>

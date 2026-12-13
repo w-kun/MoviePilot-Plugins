@@ -13,5 +13,21 @@
       "v1.1.0": "新增分割放送取首期正片评分与跨季整部取整部评分两项可选规则，默认关闭。",
       "v1.0.0": "支持 Emby 动漫与动画电影库的只读干跑预览、可选基线兼容、严格多维证据匹配、逐条完整 DTO 写入回验与熔断保护。"
     }
+  },
+  "VcbRadar": {
+    "name": "VCB 洗版只读雷达",
+    "description": "读取 Emby 实时媒体库，匹配 VCB-Studio 新发布并去重通知。",
+    "labels": "Emby,动漫,VCB",
+    "version": "2.0.0",
+    "icon": "https://raw.githubusercontent.com/w-kun/MoviePilot-Plugins/main/icons/vcb-radar.svg",
+    "author": "w-kun",
+    "level": 1,
+    "system_version": ">=3.2.15",
+    "history": {
+      "v2.0.0": "实时读取 Emby 媒体库及季集路径，匹配公开 RSS 并通知待洗版作品。",
+      "v1.1.0": "新增公开 RSS 只读监测、命中去重及插件场景测试通知。",
+      "v1.0.0": "本地只读快照看板、龄期提醒及持久化去重摘要。"
+    },
+    "plugin_readme": "https://github.com/w-kun/MoviePilot-Plugins/blob/main/plugins.v3/vcbradar/README.md"
   }
 }
